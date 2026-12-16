@@ -1,6 +1,6 @@
 # Member Fields
 
-Provides status, staff labels and group display templates on Flarum 2. Check status visibility and editing with separate accounts. Post author links currently include status and staff details. The emoji lists come from `clarkwinkelmann/flarum-ext-status` at `2df3bbaa4269502ee3dc8e80d5449d8ff2348424`. Copyright 2020 David Sevilla Martín, distributed under [MIT](emojis/LICENSE.txt).
+Provides status, staff labels and group display templates on Flarum 2. Check status visibility and editing with separate accounts. Post author links show staff badges and personal labels. Status emoji and text remain visible on user cards for viewers with permission. The emoji lists come from `clarkwinkelmann/flarum-ext-status` at `2df3bbaa4269502ee3dc8e80d5449d8ff2348424`. Copyright 2020 David Sevilla Martín, distributed under [MIT](emojis/LICENSE.txt).
 
 `smartteachcn/flarum-member-fields` · `0.1.0` · extension ID `smartteachcn-member-fields`
 
