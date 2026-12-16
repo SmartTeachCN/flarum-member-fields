@@ -27,6 +27,13 @@ Run `composer validate --no-check-publish` and `git ls-files -z '*.php' | xargs 
 
 Before publishing, repeat the functional checks above in a fresh forum and record the exact commit and dependency lock. This development checkout carries no stable release designation.
 
+### Staging regression checks
+
+Enable the profile button in Follow Users. Use a profile with a post and a short bio containing a long URL. Repeat both checks in light and dark themes as a member who can follow the author, a member who cannot, the author, and a guest. Only eligible viewers should see Follow.
+
+- **Profile header** — Open the author's posts page on desktop, tablet and phone. On wider screens, Follow sits below the avatar and the details fill the next column. On phones the card stays in one column. Check that hiding Follow leaves no empty row.
+- **Post avatar preview** — On the same page, click the post avatar and keep the pointer over it until the preview opens. Repeat on each device that supports the preview. Check the floating card separately. The bio should wrap within the card without unexpected scrolling, and Follow should stay under the avatar on desktop and tablet. Open the follow options and dismiss them, then move away and reopen the preview.
+
 ## License
 
 [MIT](LICENSE.md). Retain all applicable third-party notices.
