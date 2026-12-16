@@ -28,16 +28,28 @@ app.initializers.add('smartteachcn/member-fields', () => {
       return m('span.username', Array.from(template.content.childNodes, render));
     }
   }
+  function addStaffBadge(items, user) {
+    if (!user || user.attribute('staffBadge') !== 'true' || !items.has('avatar')) return;
+    const label = app.forum.attribute('staffBadgeTitle') || (zh ? '团队' : 'Staff');
+    const badge = m('span.MemberFields-staffBadge', {
+      style: {color: color(app.forum.attribute('staffBadgeColor')), backgroundColor: color(app.forum.attribute('staffBadgeBg'))},
+    }, label);
+    items.setContent('avatar', m('div.MemberFields-avatar', [items.get('avatar'), badge]));
+  }
   function details(u, context) {
     const showStatus = context === 'card';
-    return [showStatus && u.attribute(emoji), showStatus && u.attribute(text), u.attribute('staffBadge') === 'true' && m('span.BadgeLabel', {
-      style: {color: color(app.forum.attribute('staffBadgeColor')), backgroundColor: color(app.forum.attribute('staffBadgeBg'))},
-    }, app.forum.attribute('staffBadgeTitle') || (zh ? '团队' : 'Staff')), ...(u.attribute('tagList') || '').split(',')]
+    return [showStatus && u.attribute(emoji), showStatus && u.attribute(text), ...(u.attribute('tagList') || '').split(',')]
       .filter(Boolean).map(value => m('span', {style: {marginInlineStart: '0.5em', overflowWrap: 'anywhere'}}, value));
   }
   extend('flarum/forum/components/SessionDropdown', 'getButtonContent', function (children) {
     const value = app.session.user?.attribute(emoji);
     if (value) children.push(m('span', {title: app.session.user.attribute(text)}, value));
+  });
+  extend('flarum/forum/components/CommentPost', 'sideItems', function (items) {
+    addStaffBadge(items, this.attrs.post.user());
+  });
+  extend('flarum/forum/components/UserCard', 'profileItems', function (items) {
+    addStaffBadge(items, this.attrs.user);
   });
   extend('flarum/forum/components/PostUser', 'linkChildren', function (items, user) {
     const styled = identity(user, 'showInUserPost');

@@ -14,7 +14,7 @@ foreach (['showInUserCard', 'showInUserCardPopover', 'showInUserPost'] as $flag)
 }
 return [
     $settings,
-    (new Extend\Frontend('forum'))->js(__DIR__.'/forum.js'),
+    (new Extend\Frontend('forum'))->js(__DIR__.'/forum.js')->css(__DIR__.'/forum.less'),
     (new Extend\Frontend('admin'))->js(__DIR__.'/admin.js'),
     (new Extend\ApiResource(Resource\GroupResource::class))->fields(fn () => [
         Schema\Str::make('displayStyle')->nullable()->writable()->get(fn ($g) => $g->display_style)
