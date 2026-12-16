@@ -28,8 +28,9 @@ app.initializers.add('smartteachcn/member-fields', () => {
       return m('span.username', Array.from(template.content.childNodes, render));
     }
   }
-  function details(u) {
-    return [u.attribute(emoji), u.attribute(text), u.attribute('staffBadge') === 'true' && m('span.BadgeLabel', {
+  function details(u, context) {
+    const showStatus = context === 'card';
+    return [showStatus && u.attribute(emoji), showStatus && u.attribute(text), u.attribute('staffBadge') === 'true' && m('span.BadgeLabel', {
       style: {color: color(app.forum.attribute('staffBadgeColor')), backgroundColor: color(app.forum.attribute('staffBadgeBg'))},
     }, app.forum.attribute('staffBadgeTitle') || (zh ? '团队' : 'Staff')), ...(u.attribute('tagList') || '').split(',')]
       .filter(Boolean).map(value => m('span', {style: {marginInlineStart: '0.5em', overflowWrap: 'anywhere'}}, value));
@@ -41,13 +42,13 @@ app.initializers.add('smartteachcn/member-fields', () => {
   extend('flarum/forum/components/PostUser', 'linkChildren', function (items, user) {
     const styled = identity(user, 'showInUserPost');
     if (styled) items.setContent('username', styled);
-    items.add('memberFields', details(user));
+    items.add('memberFields', details(user, 'post'));
   });
   extend('flarum/forum/components/UserCard', 'contentItems', function (items) {
     const user = this.attrs.user;
     const styled = identity(user, this.attrs.className?.includes('popover') ? 'showInUserCardPopover' : 'showInUserCard');
     if (styled) items.setContent('identity', m('h1.UserCard-identity', styled));
-    items.add('memberFields', details(user), 85);
+    items.add('memberFields', details(user, 'card'), 85);
     if (!user.attribute('clarkwinkelmannStatusCanEdit')) return;
     const save = () => {
       const values = {[emoji]: this.statusIcon || null};
