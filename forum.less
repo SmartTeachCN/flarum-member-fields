@@ -1,0 +1,53 @@
+.MemberFields-avatar {
+  position: relative;
+  display: inline-grid;
+  place-self: start center;
+  vertical-align: top;
+
+  .UserCard-avatar {
+    margin-bottom: 0;
+
+    .Avatar {
+      margin-right: 0;
+    }
+  }
+}
+
+.MemberFields-staffBadge {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  padding: 0 10px;
+  border-radius: 25px;
+  background: #46d160;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 25px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.Post-side .MemberFields-avatar {
+  .MemberFields-staffBadge {
+    bottom: -9px;
+    font-size: 10px;
+    line-height: 19px;
+  }
+
+  @media @phone {
+    display: contents;
+
+    .MemberFields-staffBadge {
+      display: none;
+    }
+  }
+}
+
+.Post-header .UserCard--popover {
+  max-width: 100%;
+}
